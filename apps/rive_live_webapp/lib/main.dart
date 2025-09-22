@@ -4,7 +4,7 @@ import 'dart:developer';
 import 'package:common_repository/common_respository.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:rive/rive.dart';
+import 'package:rive/rive.dart' show RiveAnimation;
 import 'package:rive_live_webapp/theme.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 

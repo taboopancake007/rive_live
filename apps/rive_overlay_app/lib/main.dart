@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:isar/isar.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:rive/rive.dart';
 import 'package:rive_overlay_app/models/animations_data.dart';
 import 'package:rive_overlay_app/pages/home_page.dart';
 import 'package:rive_overlay_app/theme.dart';
@@ -20,6 +21,7 @@ Future<void> _setupWindowTransparancy() async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await RiveNative.init();
   await _setupWindowTransparancy();
 
   final dir = await getApplicationDocumentsDirectory();

@@ -12,8 +12,8 @@ import '../routes/index.dart' as index;
 import '../routes/_middleware.dart' as middleware;
 
 void main() async {
-  final address = InternetAddress.anyIPv6;
-  final port = int.parse(Platform.environment['PORT'] ?? '8080');
+  final address = InternetAddress.tryParse('') ?? InternetAddress.anyIPv6;
+  final port = int.tryParse(Platform.environment['PORT'] ?? '8080') ?? 8080;
   hotReload(() => createServer(address, port));
 }
 
@@ -35,3 +35,4 @@ Handler buildHandler() {
     ..all('/ws', (context) => ws.onRequest(context,))..all('/', (context) => index.onRequest(context,));
   return pipeline.addHandler(router);
 }
+
